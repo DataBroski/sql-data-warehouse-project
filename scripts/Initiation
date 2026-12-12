@@ -1,0 +1,31 @@
+/*
+=============================================================
+ 00_init_database.sql
+ Tworzy bazę DataWarehouse oraz schematy: bronze, silver, gold
+=============================================================
+ UWAGA: skrypt usuwa bazę DataWarehouse, jeśli już istnieje!
+ Platforma: SQL Server 2017+ (T-SQL)
+=============================================================
+*/
+USE master;
+GO
+
+IF EXISTS (SELECT 1 FROM sys.databases WHERE name = 'DataWarehouse')
+BEGIN
+    ALTER DATABASE DataWarehouse SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
+    DROP DATABASE DataWarehouse;
+END;
+GO
+
+CREATE DATABASE DataWarehouse;
+GO
+
+USE DataWarehouse;
+GO
+
+CREATE SCHEMA bronze;   -- surowe dane 1:1 z plików CSV
+GO
+CREATE SCHEMA silver;   -- dane oczyszczone, ustandaryzowane
+GO
+CREATE SCHEMA gold;     -- model gwiazdy (wymiary + fakty) dla raportowania
+GO
